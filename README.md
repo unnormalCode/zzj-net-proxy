@@ -1,0 +1,3 @@
+使用jdk21+netty编写的轻量内网穿透工具
+maven打包server和client后开箱即用，支持多通道以及多客户端连接，可私有化部署
+服务端和客户端端口号连接配置见config.properties，可自由定制
