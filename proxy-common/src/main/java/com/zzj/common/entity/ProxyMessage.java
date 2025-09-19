@@ -36,6 +36,10 @@ public class ProxyMessage implements Serializable {
      * 请求token，校验请求是否合法
      */
     private String token;
+    /**
+     * 加密方式
+     */
+    private String decodeType;
 
     private boolean requestSuccess;
 }

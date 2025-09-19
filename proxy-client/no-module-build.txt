@@ -1,0 +1,8 @@
+--type app-image
+--input target
+--name "zzj-proxy-client"
+--main-jar zzj-proxy-client.jar
+--app-version "1.0"
+--vendor "zzj"
+--description "内网穿透客户端"
+--dest "./"

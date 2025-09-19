@@ -5,8 +5,8 @@ public class ProxyContants {
      * 负责转发请求的服务端
      */
     public static final String SERVER_PROXY_NAME = "proxy_server";
+    public static final String SERVER_HTTP_NAME = "http_server";
 
-    public static final Integer SERVER_PROXY_PORT = 8081;
     /**
      * 负责接收用户侧请求的服务端
      */
@@ -38,12 +38,12 @@ public class ProxyContants {
      */
     public static final byte MESSAGE_TYPE_HEARTBEAT = 0;
     /**
-     * 注册
+     * 注册代理连接
      */
     public static final byte MESSAGE_TYPE_CONNECT= 1;
     public static final byte MESSAGE_TYPE_CONNECT_RESPONSE= 2;
     /**
-     * 断开连接
+     * 断开代理连接
      */
     public static final byte MESSAGE_TYPE_DISCONNECT = 3;
     public static final byte MESSAGE_TYPE_DISCONNECT_RESPONSE = 4;
@@ -52,4 +52,7 @@ public class ProxyContants {
      */
     public static final byte MESSAGE_TYPE_PROXY_DATA = 5;
     public static final byte MESSAGE_TYPE_PROXY_DATA_RESPONSE = 6;
+
+    public static final byte MESSAGE_TYPE_REGISTER= 7;
+    public static final byte MESSAGE_TYPE_REGISTER_RESPONSE= 8;
 }

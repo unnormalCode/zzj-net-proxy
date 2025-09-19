@@ -1,7 +1,12 @@
 package com.zzj.common.utils;
 
 
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.util.encoders.Hex;
+
+import javax.crypto.KeyGenerator;
 import java.security.SecureRandom;
+import java.security.Security;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -99,12 +104,25 @@ public class RandomStringGeneratorUtils {
     }
 
     // 测试方法
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         // 生成10个示例并验证
         for (int i = 0; i < 10; i++) {
             String randomString = generate16();
             boolean valid = isValid(randomString);
             System.out.println("生成: " + randomString + " | 有效: " + valid + " | 长度: " + randomString.length());
         }
+        System.out.println("SM4 生成密钥 "+generateKey("SM4"));
+        System.out.println("AES 生成密钥 "+generateKey("AES"));
+    }
+
+    static {
+        // 注册 BouncyCastle
+        Security.addProvider(new BouncyCastleProvider());
+    }
+    public static final int DEFAULT_KEY_SIZE = 128;
+    public static String generateKey(String algorithm) throws Exception {
+        KeyGenerator kg = KeyGenerator.getInstance(algorithm, BouncyCastleProvider.PROVIDER_NAME);
+        kg.init(DEFAULT_KEY_SIZE, new SecureRandom());
+        return Hex.toHexString(kg.generateKey().getEncoded());
     }
 }

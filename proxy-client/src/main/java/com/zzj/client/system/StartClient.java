@@ -1,7 +1,7 @@
-package com.zzj.client;
+package com.zzj.client.system;
 
-import com.zzj.client.handler.ProxyClientHandler;
-import com.zzj.client.proxy.TcpClient;
+import com.zzj.client.system.handler.ProxyClientHandler;
+import com.zzj.client.system.proxy.TcpClient;
 import com.zzj.common.codec.ProxyFrameDecoder;
 import com.zzj.common.codec.ProxyMessageCodec;
 import com.zzj.common.contants.ProxyContants;
@@ -20,6 +20,8 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class StartClient {
+
+    StringBuffer sbf = new StringBuffer();
 
     public static void main(String[] args) {
         Channel clientChannle = new TcpClient().startClient(ProxyContants.CLIENT_PROXY_NAME, PropertyUtils.getProperty("server.address"),

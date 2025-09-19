@@ -10,7 +10,7 @@ import java.security.Security;
 import java.util.Arrays;
 
 @Slf4j
-public class Sm4Utils {
+public class SM4Utils {
     static {
         // 注册 BouncyCastle
         Security.addProvider(new BouncyCastleProvider());
@@ -22,13 +22,12 @@ public class Sm4Utils {
     // 定义分组加密模式使用：PKCS5Padding
     public static final String PADDING = "SM4/ECB/PKCS5Padding";
     // 128-32位16进制；256-64位16进制
-    public static final int DEFAULT_KEY_SIZE = 128;
 
-    // 密钥，长度16位，可以用26个字母和数字组成
+
     private String key = ":$oo0>2jWvU<@FkN";
 
     private static Cipher generateEcbCipher(int mode, byte[] key) throws Exception {
-        Cipher cipher = Cipher.getInstance(Sm4Utils.PADDING, BouncyCastleProvider.PROVIDER_NAME);
+        Cipher cipher = Cipher.getInstance(SM4Utils.PADDING, BouncyCastleProvider.PROVIDER_NAME);
         cipher.init(mode, new SecretKeySpec(key, SM4));
         return cipher;
     }
@@ -69,8 +68,8 @@ public class Sm4Utils {
         } else if (EncoderUtils.HEX.equalsIgnoreCase(strOutType)){
             decodeData = EncoderUtils.parseHexStr2Byte(data);
         } else {
-            log.warn("can not match strOutType, default use hex");
-            decodeData = EncoderUtils.parseHexStr2Byte(data);
+            log.warn("can not match strOutType, default");
+            decodeData = data.getBytes();
         }
         return new String(decryptSM4(decodeData));
     }
@@ -99,7 +98,7 @@ public class Sm4Utils {
     public static void main(String[] args) throws Exception {
         // 待加密的字串
         String data = "password123";
-        Sm4Utils sm4Utils = new Sm4Utils();
+        SM4Utils sm4Utils = new SM4Utils();
         String encryptedData = sm4Utils.encryptSM4AndHexEncoder(data);
         System.out.println("加密结果：" + encryptedData);
         String decryptedData = sm4Utils.decryptSM4AndHexDecode(encryptedData);

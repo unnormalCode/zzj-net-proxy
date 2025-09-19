@@ -17,8 +17,8 @@ public class TcpServer {
 
 
     public synchronized Channel startServer(String serverName, int port, ChannelInitializer initializer) {
-        MultiThreadIoEventLoopGroup boss = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());
-        MultiThreadIoEventLoopGroup worker = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());
+        MultiThreadIoEventLoopGroup boss = new MultiThreadIoEventLoopGroup(1,NioIoHandler.newFactory());
+        MultiThreadIoEventLoopGroup worker = new MultiThreadIoEventLoopGroup(1,NioIoHandler.newFactory());
 //        NioEventLoopGroup boss = new NioEventLoopGroup(1);
 //        NioEventLoopGroup worker = new NioEventLoopGroup(1);
         Channel serverChannel = null;

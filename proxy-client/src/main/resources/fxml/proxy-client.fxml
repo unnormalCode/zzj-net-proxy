@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="297.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.zzj.client.window.WindowController">
+   <children>
+      <TextField id="serverAddress" fx:id="serverAddress" layoutX="109.0" layoutY="83.0" onAction="#serverAddressChange" prefHeight="23.0" prefWidth="120.0" />
+      <Label layoutX="68.0" layoutY="87.0" text="地址" />
+      <Label layoutX="68.0" layoutY="119.0" text="端口" />
+      <TextField id="serverPort" fx:id="serverPort" layoutX="109.0" layoutY="115.0" onAction="#serverPortChange" prefHeight="23.0" prefWidth="120.0" />
+      <Button id="connectServer" fx:id="connectServer" layoutX="108.0" layoutY="204.0" mnemonicParsing="false" onMouseClicked="#connectServerClick" text="连接" />
+      <TextField id="serverToken" fx:id="serverToken" layoutX="109.0" layoutY="153.0" onAction="#serverTokenChange" prefHeight="23.0" prefWidth="120.0" />
+      <Label layoutX="68.0" layoutY="157.0" text="密码" />
+      <Label layoutX="68.0" layoutY="21.0" text="服务器信息" />
+      <Label layoutX="68.0" layoutY="165.0" text="加密" visible="false" />
+      <ChoiceBox id="decodeType" fx:id="decodeType" layoutX="109.0" layoutY="161.0" onMouseClicked="#decodeTypeClick" onMousePressed="#decodeTypeChange" prefHeight="23.0" prefWidth="120.0" value="none" visible="false">
+         <items>
+            <FXCollections fx:factory="observableArrayList">
+               <String fx:value="none" />
+               <String fx:value="SM4" />
+               <String fx:value="AES" />
+            </FXCollections>
+         </items>
+      </ChoiceBox>
+      <Label layoutX="391.0" layoutY="21.0" text="代理信息" />
+      <Button id="addProxy" fx:id="addProxy" layoutX="502.0" layoutY="17.0" mnemonicParsing="false" onMouseClicked="#addProxyClick" text="新建连接" visible="false" />
+      <Separator layoutX="300.0" layoutY="7.0" orientation="VERTICAL" prefHeight="240.0" prefWidth="3.0" />
+      <Button id="saveConfig" fx:id="saveConfig" layoutX="270.0" layoutY="260.0" mnemonicParsing="false" onMouseClicked="#saveConfigClick" text="保存配置" />
+      <Label id="notice" fx:id="notice" contentDisplay="LEFT" layoutX="190.0" layoutY="21.0" text="未连接" textFill="#787878" />
+      <Pane fx:id="proxyList" layoutX="310.0" layoutY="77.0" prefHeight="210.0" prefWidth="281.0">
+         <children>
+            <Pane fx:id="proxyItem1" layoutX="7.0" layoutY="-5.0" prefHeight="39.0" prefWidth="262.0">
+               <children>
+                  <TextField id="remotePort1" fx:id="remotePort1" layoutX="35.0" layoutY="8.0" onAction="#remotePort1Change" prefHeight="23.0" prefWidth="60.0" />
+                  <TextField id="localPort1" fx:id="localPort1" layoutX="111.0" layoutY="8.0" onAction="#localPort1Change" prefHeight="23.0" prefWidth="60.0" />
+                  <Label layoutX="102.0" layoutY="12.0" text=":" />
+                  <Button id="connectProxy1" fx:id="connectProxy1" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#connectProxy1Click" text="连接" />
+                  <Circle fx:id="connectStatus1" fill="red" layoutX="20.0" layoutY="20.0" radius="6.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Button id="disconnectProxy1" fx:id="disconnectProxy1" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#disconnectProxy1Click" text="断开" visible="false" />
+               </children>
+            </Pane>
+            <Pane fx:id="proxyItem2" layoutX="7.0" layoutY="34.0" prefHeight="39.0" prefWidth="262.0">
+               <children>
+                  <TextField id="remotePort2" fx:id="remotePort2" layoutX="35.0" layoutY="8.0" onAction="#remotePort2Change" prefHeight="23.0" prefWidth="60.0" />
+                  <TextField id="localPort2" fx:id="localPort2" layoutX="111.0" layoutY="8.0" onAction="#localPort2Change" prefHeight="23.0" prefWidth="60.0" />
+                  <Label layoutX="102.0" layoutY="12.0" text=":" />
+                  <Button id="connectProxy2" fx:id="connectProxy2" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#connectProxy2Click" text="连接" />
+                  <Circle fx:id="connectStatus2" fill="red" layoutX="20.0" layoutY="20.0" radius="6.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Button id="disconnectProxy2" fx:id="disconnectProxy2" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#disconnectProxy2Click" text="断开" visible="false" />
+               </children>
+            </Pane>
+            <Pane fx:id="proxyItem3" layoutX="7.0" layoutY="73.0" prefHeight="39.0" prefWidth="262.0">
+               <children>
+                  <TextField id="remotePort3" fx:id="remotePort3" layoutX="35.0" layoutY="8.0" onAction="#remotePort3Change" prefHeight="23.0" prefWidth="60.0" />
+                  <TextField id="localPort3" fx:id="localPort3" layoutX="111.0" layoutY="8.0" onAction="#localPort3Change" prefHeight="23.0" prefWidth="60.0" />
+                  <Label layoutX="102.0" layoutY="12.0" text=":" />
+                  <Button id="connectProxy3" fx:id="connectProxy3" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#connectProxy3Click" text="连接" />
+                  <Circle fx:id="connectStatus3" fill="red" layoutX="20.0" layoutY="20.0" radius="6.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Button id="disconnectProxy3" fx:id="disconnectProxy3" layoutX="180.0" layoutY="8.0" mnemonicParsing="false" onMouseClicked="#disconnectProxy3Click" text="断开" visible="false" />
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+      <Label layoutX="358.0" layoutY="53.0" text="远程端口" textFill="#ccb7b7" />
+      <Label layoutX="433.0" layoutY="53.0" text="本地端口" textFill="#ccb7b7" />
+      <Button id="connectServer" fx:id="disConnectServer" layoutX="188.0" layoutY="204.0" mnemonicParsing="false" onMouseClicked="#disConnectServerClick" text="断开" />
+   </children>
+</AnchorPane>

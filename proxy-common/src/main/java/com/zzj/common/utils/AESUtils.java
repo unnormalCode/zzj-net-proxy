@@ -15,7 +15,6 @@ public class AESUtils {
     // 填充模式，"算法/模式/补码方式"
     public static final String PADDING = "AES/CBC/PKCS5Padding";
 
-    // 密钥，长度16位，可以用26个字母和数字组成
     private String key = ":$oo0>2jWvU<@FkN";
     // 偏移量，长度16位。增加加密算法的强度
     private String iv = "NIfb&95GUY86Gfgh";
@@ -66,7 +65,8 @@ public class AESUtils {
         SecretKeySpec keySpec = new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), AES);
         IvParameterSpec ivSpec = new IvParameterSpec(iv.getBytes());
         cipher.init(Cipher.DECRYPT_MODE, keySpec, ivSpec);
-        return new String(cipher.doFinal(data));
+        byte[] decrypted = cipher.doFinal(data);
+        return new String(decrypted);
     }
 
     public String decryptAESAndDecode(String data, String strOutType) throws Exception {
@@ -76,8 +76,8 @@ public class AESUtils {
         } else if (EncoderUtils.HEX.equalsIgnoreCase(strOutType)){
             decodeData = EncoderUtils.parseHexStr2Byte(data);
         } else {
-            log.warn("can not match strOutType, default use hex");
-            decodeData = EncoderUtils.parseHexStr2Byte(data);
+            log.warn("can not match strOutType, default");
+            decodeData = data.getBytes(StandardCharsets.UTF_8);
         }
         return decryptAES(decodeData);
     }
@@ -105,11 +105,14 @@ public class AESUtils {
 
     public static void main(String[] args) throws Exception {
         // 待加密的字串
-        String data = "password123";
+        String data = "{\"userName\":\"11223344\",\"requestTimeStamp\":1758115016700}";
         AESUtils aesUtils = new AESUtils();
-        String encryptedData = aesUtils.encryptAESAndHexEncoder(data);
+        String encryptedData = aesUtils.encryptAESAndEncoder(data,EncoderUtils.BASE_64);
         System.out.println("加密结果：" + encryptedData);
-        String decryptedData = aesUtils.decryptAESAndHexDecode(encryptedData);
+        String decryptedData = aesUtils.decryptAESAndDecode(encryptedData,EncoderUtils.BASE_64);
         System.out.println("解密结果：" + decryptedData);
+//        String decoded = "U2FsdGVkX1/PgUctT2Ycz80IQugABjH4cEl9PoL3v/VT/7g0Lpo0TctD4RCl5fwF8lVNuXC8nncJggm4w2uJp89g4VvtkhWg8hn9/wZYHlI=";
+//
+//        System.out.println("解密结果 ==> "+aesUtils.decryptAESAndDecode(decoded,EncoderUtils.BASE_64));
     }
 }

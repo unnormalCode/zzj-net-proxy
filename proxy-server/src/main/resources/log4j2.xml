@@ -2,6 +2,7 @@
 <Configuration status="fatal">
     <Properties>
         <Property name="baseDir" value="./zzj-net-proxy"/>
+        <Property name="logPattern" value="%d{YYYY-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
     </Properties>
 
     <Appenders>
@@ -42,7 +43,10 @@
                 <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
             </Filters>
             <!-- 日志格式 -->
-            <pattern>[%d][%p][%t][%C] %m%n</pattern>
+<!--            <pattern>[%d][%p][%t][%C] %m%n</pattern>-->
+            <PatternLayout
+                    pattern="${logPattern}"
+                    disableAnsi="false" noConsoleNoAnsi="false"/>
             <!-- 策略 -->
             <Policies>
                 <!-- 每隔一天转存 -->
@@ -61,7 +65,10 @@
                 <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
             </Filters>
             <!-- 日志格式 -->
-            <pattern>[%d][%p][%t][%C] %m%n</pattern>
+<!--            <pattern>[%d][%p][%t][%C] %m%n</pattern>-->
+            <PatternLayout
+                    pattern="${logPattern}"
+                    disableAnsi="false" noConsoleNoAnsi="false"/>
             <Policies>
                 <!-- 每隔一天转存 -->
                 <TimeBasedTriggeringPolicy interval="1" modulate="true"/>

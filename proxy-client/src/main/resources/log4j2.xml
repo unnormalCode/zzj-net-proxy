@@ -2,6 +2,7 @@
 <Configuration status="fatal">
     <Properties>
         <Property name="baseDir" value="./zzj-net-proxy"/>
+        <Property name="logPattern" value="%d{YYYY-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
     </Properties>
 
     <Appenders>
@@ -14,35 +15,18 @@
                     disableAnsi="false" noConsoleNoAnsi="false"/>
         </Console>
 
-        <!--debug级别日志文件输出-->
-<!--        <RollingFile name="debug_appender" fileName="${baseDir}/debug.log"-->
-<!--                     filePattern="${baseDir}/debug_%i.log.%d{yyyy-MM-dd}">-->
-<!--            &lt;!&ndash; 过滤器 &ndash;&gt;-->
-<!--            <Filters>-->
-<!--                &lt;!&ndash; 限制日志级别在debug及以上在info以下 &ndash;&gt;-->
-<!--                <ThresholdFilter level="debug"/>-->
-<!--                <ThresholdFilter level="INFO" onMatch="DENY" onMismatch="NEUTRAL"/>-->
-<!--            </Filters>-->
-<!--            &lt;!&ndash; 日志格式 &ndash;&gt;-->
-<!--            <pattern>[%d][%p][%t][%C] %m%n</pattern>-->
-<!--            &lt;!&ndash; 策略 &ndash;&gt;-->
-<!--            <Policies>-->
-<!--                &lt;!&ndash; 每隔一天转存 &ndash;&gt;-->
-<!--                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>-->
-<!--                &lt;!&ndash; 文件大小 &ndash;&gt;-->
-<!--                <SizeBasedTriggeringPolicy size="100 MB"/>-->
-<!--            </Policies>-->
-<!--        </RollingFile>-->
-
         <!-- info级别日志文件输出 -->
         <RollingFile name="info_appender" fileName="${baseDir}/info.log"
-                     filePattern="${baseDir}/info_%i.log.%d{yyyy-MM-dd}">
+                     filePattern="${baseDir}/info_%i.log.%d{yyyy-MM}">
             <!-- 过滤器 -->
             <Filters>
                 <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
             </Filters>
             <!-- 日志格式 -->
-            <pattern>[%d][%p][%t][%C] %m%n</pattern>
+            <!--            <pattern>[%d][%p][%t][%C] %m%n</pattern>-->
+            <PatternLayout
+                    pattern="${logPattern}"
+                    disableAnsi="false" noConsoleNoAnsi="false"/>
             <!-- 策略 -->
             <Policies>
                 <!-- 每隔一天转存 -->
@@ -54,16 +38,19 @@
 
         <!-- error级别日志文件输出 -->
         <RollingFile name="error_appender" fileName="${baseDir}/error.log"
-                     filePattern="${baseDir}/error_%i.log.%d{yyyy-MM-dd}">
+                     filePattern="${baseDir}/error_%i.log.%d{yyyy-MM}">
             <!-- 过滤器 -->
             <Filters>
                 <!-- 限制日志级别在error及以上 -->
                 <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
             </Filters>
             <!-- 日志格式 -->
-            <pattern>[%d][%p][%t][%C] %m%n</pattern>
+            <!--            <pattern>[%d][%p][%t][%C] %m%n</pattern>-->
+            <PatternLayout
+                    pattern="${logPattern}"
+                    disableAnsi="false" noConsoleNoAnsi="false"/>
             <Policies>
-                <!-- 每隔一天转存 -->
+                <!-- 每隔一月转存 -->
                 <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
                 <!-- 文件大小 -->
                 <SizeBasedTriggeringPolicy size="100 MB"/>
@@ -73,7 +60,6 @@
     <Loggers>
         <Root level="debug">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="debug_appender"/>
             <AppenderRef ref="info_appender"/>
             <AppenderRef ref="error_appender"/>
         </Root>
